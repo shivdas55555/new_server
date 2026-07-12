@@ -159,7 +159,7 @@ Complete React Redux project and submit before tomorrow evening.
 </p>
 
 <div class="buttons">
-<button class="edit">✏ Edit</button>
+<button class="edit" onclick={window.location.href='/save'}>✏ Edit</button>
 <button class="delete">🗑 Delete</button>
 <button class="save">✔ Save</button>
 </div>
@@ -204,6 +204,133 @@ Build a modern Notes App with pinning, colors, markdown support and search.
 </body>
 </html>`)
 });
+app.get('/save',(req,res)=>{
+  res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed,#ec4899);
+    overflow:hidden;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:rgba(255,255,255,.15);
+    border-radius:50%;
+    top:-120px;
+    left:-120px;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:rgba(255,255,255,.12);
+    border-radius:50%;
+    bottom:-100px;
+    right:-100px;
+}
+
+.container{
+    width:430px;
+    padding:45px;
+    text-align:center;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.25);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+    color:white;
+    position:relative;
+    z-index:1;
+}
+
+.logo{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+p{
+    color:#f1f1f1;
+    line-height:1.7;
+    margin-bottom:35px;
+}
+
+button{
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#4f46e5;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+.footer{
+    margin-top:30px;
+    font-size:14px;
+    opacity:.8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">🚀</div>
+
+<h1>Welcome</h1>
+
+<p>
+Build amazing projects, organize your work,
+and bring your ideas to life with a beautiful experience.
+</p>
+
+<button>Get Started</button>
+
+<div class="footer">
+Made with ❤️ using HTML & CSS
+</div>
+
+</div>
+
+</body>
+</html>`)
+})
 
 app.listen(process.env.PORT,()=>{
   console.log(`server is running on ${PORT}`)
