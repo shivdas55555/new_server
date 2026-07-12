@@ -159,7 +159,7 @@ Complete React Redux project and submit before tomorrow evening.
 </p>
 
 <div class="buttons">
-<button class="edit" onclick={window.location.href='/save'}>✏ Edit</button>
+<button class="edit" onclick="window.location.href='/save'">✏ Edit</button>
 <button class="delete">🗑 Delete</button>
 <button class="save">✔ Save</button>
 </div>
